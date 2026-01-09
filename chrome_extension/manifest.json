@@ -1,0 +1,39 @@
+{
+    "name": "바이럴 체커",
+    "description": "네이버 블로그 바이럴 마케팅 게시글 검사 도구",
+    "version": "1.0",
+    "manifest_version": 3,
+    "permissions": [
+        "storage",
+        "activeTab",
+        "tabs"
+    ],
+    "host_permissions": [
+        "http://43.201.149.253:8000/*",
+        "https://search.naver.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://search.naver.com/search.naver*"],
+            "js": ["content-script.js"]
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "바이럴 체커",
+        "default_icon": {
+            "16": "icons/extension_logo_16.png",
+            "48": "icons/extension_logo_48.png",
+            "128": "icons/extension_logo_128.png"
+        }
+    },
+    "icons": {
+        "16": "icons/extension_logo_16.png",
+        "48": "icons/extension_logo_48.png",
+        "128": "icons/extension_logo_128.png"
+    }
+}
